@@ -1,0 +1,636 @@
+{
+  "schema": 1,
+  "name": "P5S Western font carrier codepoints",
+  "scope": "all 66 Russian alphabet codepoints (including Ё/ё)",
+  "mapping": {
+    "А": "Γ",
+    "Б": "Δ",
+    "В": "Ε",
+    "Г": "Ζ",
+    "Д": "Η",
+    "Е": "Θ",
+    "Ё": "Ι",
+    "Ж": "Κ",
+    "З": "Λ",
+    "И": "Μ",
+    "Й": "Ν",
+    "К": "Ξ",
+    "Л": "Ο",
+    "М": "Π",
+    "Н": "Ρ",
+    "О": "Σ",
+    "П": "Τ",
+    "Р": "Υ",
+    "С": "Φ",
+    "Т": "Χ",
+    "У": "Ψ",
+    "Ф": "Ω",
+    "Х": "Ĉ",
+    "Ц": "Ċ",
+    "Ч": "Ĝ",
+    "Ш": "Ĥ",
+    "Щ": "Ĵ",
+    "Ъ": "Ł",
+    "Ы": "Ŋ",
+    "Ь": "Ŝ",
+    "Э": "Ŭ",
+    "Ю": "Ŵ",
+    "Я": "Ŷ",
+    "а": "γ",
+    "б": "δ",
+    "в": "ε",
+    "г": "ζ",
+    "д": "η",
+    "е": "θ",
+    "ё": "ι",
+    "ж": "κ",
+    "з": "λ",
+    "и": "μ",
+    "й": "ν",
+    "к": "ξ",
+    "л": "ο",
+    "м": "π",
+    "н": "ρ",
+    "о": "σ",
+    "п": "τ",
+    "р": "υ",
+    "с": "φ",
+    "т": "χ",
+    "у": "ψ",
+    "ф": "ω",
+    "х": "ĉ",
+    "ц": "ċ",
+    "ч": "ĝ",
+    "ш": "ĥ",
+    "щ": "ĵ",
+    "ъ": "ł",
+    "ы": "ŋ",
+    "ь": "ŝ",
+    "э": "ŭ",
+    "ю": "ŵ",
+    "я": "ŷ"
+  },
+  "glyph_plan": [
+    {
+      "russian": "А",
+      "russian_codepoint": "U+0410",
+      "carrier": "Γ",
+      "carrier_codepoint": "U+0393",
+      "font_glyph_slot": 336,
+      "source_art_slot": 33
+    },
+    {
+      "russian": "Б",
+      "russian_codepoint": "U+0411",
+      "carrier": "Δ",
+      "carrier_codepoint": "U+0394",
+      "font_glyph_slot": 337,
+      "source_art_slot": 442
+    },
+    {
+      "russian": "В",
+      "russian_codepoint": "U+0412",
+      "carrier": "Ε",
+      "carrier_codepoint": "U+0395",
+      "font_glyph_slot": 338,
+      "source_art_slot": 34
+    },
+    {
+      "russian": "Г",
+      "russian_codepoint": "U+0413",
+      "carrier": "Ζ",
+      "carrier_codepoint": "U+0396",
+      "font_glyph_slot": 339,
+      "source_art_slot": 443
+    },
+    {
+      "russian": "Д",
+      "russian_codepoint": "U+0414",
+      "carrier": "Η",
+      "carrier_codepoint": "U+0397",
+      "font_glyph_slot": 340,
+      "source_art_slot": 444
+    },
+    {
+      "russian": "Е",
+      "russian_codepoint": "U+0415",
+      "carrier": "Θ",
+      "carrier_codepoint": "U+0398",
+      "font_glyph_slot": 341,
+      "source_art_slot": 37
+    },
+    {
+      "russian": "Ё",
+      "russian_codepoint": "U+0401",
+      "carrier": "Ι",
+      "carrier_codepoint": "U+0399",
+      "font_glyph_slot": 342,
+      "source_art_slot": 142
+    },
+    {
+      "russian": "Ж",
+      "russian_codepoint": "U+0416",
+      "carrier": "Κ",
+      "carrier_codepoint": "U+039A",
+      "font_glyph_slot": 343,
+      "source_art_slot": 445
+    },
+    {
+      "russian": "З",
+      "russian_codepoint": "U+0417",
+      "carrier": "Λ",
+      "carrier_codepoint": "U+039B",
+      "font_glyph_slot": 344,
+      "source_art_slot": 446
+    },
+    {
+      "russian": "И",
+      "russian_codepoint": "U+0418",
+      "carrier": "Μ",
+      "carrier_codepoint": "U+039C",
+      "font_glyph_slot": 345,
+      "source_art_slot": 447
+    },
+    {
+      "russian": "Й",
+      "russian_codepoint": "U+0419",
+      "carrier": "Ν",
+      "carrier_codepoint": "U+039D",
+      "font_glyph_slot": 346,
+      "source_art_slot": 448
+    },
+    {
+      "russian": "К",
+      "russian_codepoint": "U+041A",
+      "carrier": "Ξ",
+      "carrier_codepoint": "U+039E",
+      "font_glyph_slot": 347,
+      "source_art_slot": 43
+    },
+    {
+      "russian": "Л",
+      "russian_codepoint": "U+041B",
+      "carrier": "Ο",
+      "carrier_codepoint": "U+039F",
+      "font_glyph_slot": 348,
+      "source_art_slot": 449
+    },
+    {
+      "russian": "М",
+      "russian_codepoint": "U+041C",
+      "carrier": "Π",
+      "carrier_codepoint": "U+03A0",
+      "font_glyph_slot": 349,
+      "source_art_slot": 45
+    },
+    {
+      "russian": "Н",
+      "russian_codepoint": "U+041D",
+      "carrier": "Ρ",
+      "carrier_codepoint": "U+03A1",
+      "font_glyph_slot": 350,
+      "source_art_slot": 40
+    },
+    {
+      "russian": "О",
+      "russian_codepoint": "U+041E",
+      "carrier": "Σ",
+      "carrier_codepoint": "U+03A3",
+      "font_glyph_slot": 351,
+      "source_art_slot": 47
+    },
+    {
+      "russian": "П",
+      "russian_codepoint": "U+041F",
+      "carrier": "Τ",
+      "carrier_codepoint": "U+03A4",
+      "font_glyph_slot": 352,
+      "source_art_slot": 450
+    },
+    {
+      "russian": "Р",
+      "russian_codepoint": "U+0420",
+      "carrier": "Υ",
+      "carrier_codepoint": "U+03A5",
+      "font_glyph_slot": 353,
+      "source_art_slot": 48
+    },
+    {
+      "russian": "С",
+      "russian_codepoint": "U+0421",
+      "carrier": "Φ",
+      "carrier_codepoint": "U+03A6",
+      "font_glyph_slot": 354,
+      "source_art_slot": 35
+    },
+    {
+      "russian": "Т",
+      "russian_codepoint": "U+0422",
+      "carrier": "Χ",
+      "carrier_codepoint": "U+03A7",
+      "font_glyph_slot": 355,
+      "source_art_slot": 52
+    },
+    {
+      "russian": "У",
+      "russian_codepoint": "U+0423",
+      "carrier": "Ψ",
+      "carrier_codepoint": "U+03A8",
+      "font_glyph_slot": 356,
+      "source_art_slot": 451
+    },
+    {
+      "russian": "Ф",
+      "russian_codepoint": "U+0424",
+      "carrier": "Ω",
+      "carrier_codepoint": "U+03A9",
+      "font_glyph_slot": 357,
+      "source_art_slot": 452
+    },
+    {
+      "russian": "Х",
+      "russian_codepoint": "U+0425",
+      "carrier": "Ĉ",
+      "carrier_codepoint": "U+0108",
+      "font_glyph_slot": 203,
+      "source_art_slot": 56
+    },
+    {
+      "russian": "Ц",
+      "russian_codepoint": "U+0426",
+      "carrier": "Ċ",
+      "carrier_codepoint": "U+010A",
+      "font_glyph_slot": 205,
+      "source_art_slot": 453
+    },
+    {
+      "russian": "Ч",
+      "russian_codepoint": "U+0427",
+      "carrier": "Ĝ",
+      "carrier_codepoint": "U+011C",
+      "font_glyph_slot": 223,
+      "source_art_slot": 454
+    },
+    {
+      "russian": "Ш",
+      "russian_codepoint": "U+0428",
+      "carrier": "Ĥ",
+      "carrier_codepoint": "U+0124",
+      "font_glyph_slot": 231,
+      "source_art_slot": 455
+    },
+    {
+      "russian": "Щ",
+      "russian_codepoint": "U+0429",
+      "carrier": "Ĵ",
+      "carrier_codepoint": "U+0134",
+      "font_glyph_slot": 247,
+      "source_art_slot": 456
+    },
+    {
+      "russian": "Ъ",
+      "russian_codepoint": "U+042A",
+      "carrier": "Ł",
+      "carrier_codepoint": "U+0141",
+      "font_glyph_slot": 260,
+      "source_art_slot": 457
+    },
+    {
+      "russian": "Ы",
+      "russian_codepoint": "U+042B",
+      "carrier": "Ŋ",
+      "carrier_codepoint": "U+014A",
+      "font_glyph_slot": 269,
+      "source_art_slot": 458
+    },
+    {
+      "russian": "Ь",
+      "russian_codepoint": "U+042C",
+      "carrier": "Ŝ",
+      "carrier_codepoint": "U+015C",
+      "font_glyph_slot": 287,
+      "source_art_slot": 459
+    },
+    {
+      "russian": "Э",
+      "russian_codepoint": "U+042D",
+      "carrier": "Ŭ",
+      "carrier_codepoint": "U+016C",
+      "font_glyph_slot": 303,
+      "source_art_slot": 460
+    },
+    {
+      "russian": "Ю",
+      "russian_codepoint": "U+042E",
+      "carrier": "Ŵ",
+      "carrier_codepoint": "U+0174",
+      "font_glyph_slot": 311,
+      "source_art_slot": 461
+    },
+    {
+      "russian": "Я",
+      "russian_codepoint": "U+042F",
+      "carrier": "Ŷ",
+      "carrier_codepoint": "U+0176",
+      "font_glyph_slot": 313,
+      "source_art_slot": 462
+    },
+    {
+      "russian": "а",
+      "russian_codepoint": "U+0430",
+      "carrier": "γ",
+      "carrier_codepoint": "U+03B3",
+      "font_glyph_slot": 360,
+      "source_art_slot": 65
+    },
+    {
+      "russian": "б",
+      "russian_codepoint": "U+0431",
+      "carrier": "δ",
+      "carrier_codepoint": "U+03B4",
+      "font_glyph_slot": 361,
+      "source_art_slot": 463
+    },
+    {
+      "russian": "в",
+      "russian_codepoint": "U+0432",
+      "carrier": "ε",
+      "carrier_codepoint": "U+03B5",
+      "font_glyph_slot": 362,
+      "source_art_slot": 464
+    },
+    {
+      "russian": "г",
+      "russian_codepoint": "U+0433",
+      "carrier": "ζ",
+      "carrier_codepoint": "U+03B6",
+      "font_glyph_slot": 363,
+      "source_art_slot": 465
+    },
+    {
+      "russian": "д",
+      "russian_codepoint": "U+0434",
+      "carrier": "η",
+      "carrier_codepoint": "U+03B7",
+      "font_glyph_slot": 364,
+      "source_art_slot": 466
+    },
+    {
+      "russian": "е",
+      "russian_codepoint": "U+0435",
+      "carrier": "θ",
+      "carrier_codepoint": "U+03B8",
+      "font_glyph_slot": 365,
+      "source_art_slot": 69
+    },
+    {
+      "russian": "ё",
+      "russian_codepoint": "U+0451",
+      "carrier": "ι",
+      "carrier_codepoint": "U+03B9",
+      "font_glyph_slot": 366,
+      "source_art_slot": 174
+    },
+    {
+      "russian": "ж",
+      "russian_codepoint": "U+0436",
+      "carrier": "κ",
+      "carrier_codepoint": "U+03BA",
+      "font_glyph_slot": 367,
+      "source_art_slot": 467
+    },
+    {
+      "russian": "з",
+      "russian_codepoint": "U+0437",
+      "carrier": "λ",
+      "carrier_codepoint": "U+03BB",
+      "font_glyph_slot": 368,
+      "source_art_slot": 468
+    },
+    {
+      "russian": "и",
+      "russian_codepoint": "U+0438",
+      "carrier": "μ",
+      "carrier_codepoint": "U+03BC",
+      "font_glyph_slot": 369,
+      "source_art_slot": 469
+    },
+    {
+      "russian": "й",
+      "russian_codepoint": "U+0439",
+      "carrier": "ν",
+      "carrier_codepoint": "U+03BD",
+      "font_glyph_slot": 370,
+      "source_art_slot": 470
+    },
+    {
+      "russian": "к",
+      "russian_codepoint": "U+043A",
+      "carrier": "ξ",
+      "carrier_codepoint": "U+03BE",
+      "font_glyph_slot": 371,
+      "source_art_slot": 471
+    },
+    {
+      "russian": "л",
+      "russian_codepoint": "U+043B",
+      "carrier": "ο",
+      "carrier_codepoint": "U+03BF",
+      "font_glyph_slot": 372,
+      "source_art_slot": 472
+    },
+    {
+      "russian": "м",
+      "russian_codepoint": "U+043C",
+      "carrier": "π",
+      "carrier_codepoint": "U+03C0",
+      "font_glyph_slot": 373,
+      "source_art_slot": 473
+    },
+    {
+      "russian": "н",
+      "russian_codepoint": "U+043D",
+      "carrier": "ρ",
+      "carrier_codepoint": "U+03C1",
+      "font_glyph_slot": 374,
+      "source_art_slot": 474
+    },
+    {
+      "russian": "о",
+      "russian_codepoint": "U+043E",
+      "carrier": "σ",
+      "carrier_codepoint": "U+03C3",
+      "font_glyph_slot": 375,
+      "source_art_slot": 79
+    },
+    {
+      "russian": "п",
+      "russian_codepoint": "U+043F",
+      "carrier": "τ",
+      "carrier_codepoint": "U+03C4",
+      "font_glyph_slot": 376,
+      "source_art_slot": 475
+    },
+    {
+      "russian": "р",
+      "russian_codepoint": "U+0440",
+      "carrier": "υ",
+      "carrier_codepoint": "U+03C5",
+      "font_glyph_slot": 377,
+      "source_art_slot": 80
+    },
+    {
+      "russian": "с",
+      "russian_codepoint": "U+0441",
+      "carrier": "φ",
+      "carrier_codepoint": "U+03C6",
+      "font_glyph_slot": 378,
+      "source_art_slot": 67
+    },
+    {
+      "russian": "т",
+      "russian_codepoint": "U+0442",
+      "carrier": "χ",
+      "carrier_codepoint": "U+03C7",
+      "font_glyph_slot": 379,
+      "source_art_slot": 476
+    },
+    {
+      "russian": "у",
+      "russian_codepoint": "U+0443",
+      "carrier": "ψ",
+      "carrier_codepoint": "U+03C8",
+      "font_glyph_slot": 380,
+      "source_art_slot": 89
+    },
+    {
+      "russian": "ф",
+      "russian_codepoint": "U+0444",
+      "carrier": "ω",
+      "carrier_codepoint": "U+03C9",
+      "font_glyph_slot": 381,
+      "source_art_slot": 477
+    },
+    {
+      "russian": "х",
+      "russian_codepoint": "U+0445",
+      "carrier": "ĉ",
+      "carrier_codepoint": "U+0109",
+      "font_glyph_slot": 204,
+      "source_art_slot": 88
+    },
+    {
+      "russian": "ц",
+      "russian_codepoint": "U+0446",
+      "carrier": "ċ",
+      "carrier_codepoint": "U+010B",
+      "font_glyph_slot": 206,
+      "source_art_slot": 478
+    },
+    {
+      "russian": "ч",
+      "russian_codepoint": "U+0447",
+      "carrier": "ĝ",
+      "carrier_codepoint": "U+011D",
+      "font_glyph_slot": 224,
+      "source_art_slot": 479
+    },
+    {
+      "russian": "ш",
+      "russian_codepoint": "U+0448",
+      "carrier": "ĥ",
+      "carrier_codepoint": "U+0125",
+      "font_glyph_slot": 232,
+      "source_art_slot": 480
+    },
+    {
+      "russian": "щ",
+      "russian_codepoint": "U+0449",
+      "carrier": "ĵ",
+      "carrier_codepoint": "U+0135",
+      "font_glyph_slot": 248,
+      "source_art_slot": 481
+    },
+    {
+      "russian": "ъ",
+      "russian_codepoint": "U+044A",
+      "carrier": "ł",
+      "carrier_codepoint": "U+0142",
+      "font_glyph_slot": 261,
+      "source_art_slot": 482
+    },
+    {
+      "russian": "ы",
+      "russian_codepoint": "U+044B",
+      "carrier": "ŋ",
+      "carrier_codepoint": "U+014B",
+      "font_glyph_slot": 270,
+      "source_art_slot": 483
+    },
+    {
+      "russian": "ь",
+      "russian_codepoint": "U+044C",
+      "carrier": "ŝ",
+      "carrier_codepoint": "U+015D",
+      "font_glyph_slot": 288,
+      "source_art_slot": 484
+    },
+    {
+      "russian": "э",
+      "russian_codepoint": "U+044D",
+      "carrier": "ŭ",
+      "carrier_codepoint": "U+016D",
+      "font_glyph_slot": 304,
+      "source_art_slot": 485
+    },
+    {
+      "russian": "ю",
+      "russian_codepoint": "U+044E",
+      "carrier": "ŵ",
+      "carrier_codepoint": "U+0175",
+      "font_glyph_slot": 312,
+      "source_art_slot": 486
+    },
+    {
+      "russian": "я",
+      "russian_codepoint": "U+044F",
+      "carrier": "ŷ",
+      "carrier_codepoint": "U+0177",
+      "font_glyph_slot": 314,
+      "source_art_slot": 487
+    }
+  ],
+  "source_visible_corpus": {
+    "csv_file_counts": {
+      "source": 339,
+      "draft": 334,
+      "translation": 334
+    },
+    "rows": 352068,
+    "distinct_characters": 798,
+    "output_bank": "western_only",
+    "checks": [
+      "exact",
+      "NFKC",
+      "case-folded NFKC",
+      "unique native glyph owner"
+    ]
+  },
+  "valid_utf8_byte_lengths_unchanged": true,
+  "in_game_verified": false,
+  "notes": [
+    "The 2-byte UTF-8 carrier substitution is applied only at compiled dialog DAT output; translator CSVs remain untouched.",
+    "Only the Western English mode is in scope. Though unused in validated CSVs, arbitrary user input or another language can use reserved carriers.",
+    "A stock font without this patch displays Greek/Extended-A. Ship encoded DAT and matching font together or neither.",
+    "Characters have not yet been proved individually through the game's renderer; test a mixed-carrier pilot and the whole alphabet before shipping."
+  ],
+  "file_integrity": {
+    "size": 1575628,
+    "original_sha256": "1f5a7a669e60b8f04c02a61ad25718bfce90fddb36c84afc3f36794d097020d7",
+    "art_sha256": "6528b47817d9f211346b4d48151f411347271ad646b00e3e6853be5ea772c674",
+    "candidate_sha256": "8895bf912031262664af533d134a51d3d54cdd7d1f4b6197cac0541204126ed5",
+    "cmap_unchanged_codepoints": 65536,
+    "carriers_verified": 66,
+    "other_native_glyphs_verified_unchanged": 376
+  }
+}

@@ -66,7 +66,7 @@ def make_font(original, donor, manifest):
     require(len(original) == len(result) and digest(result) == FONT_SHA, "Final font checksum mismatch.")
     return result
 
-def assemble(game, clean, text_pack, donor, output, font_export=None):
+def assemble(game, clean, text_pack, donor, output, font_export=None, *, portable_font=False):
     game, out = game.resolve(), output.resolve()
     require((game / "game.exe").is_file(), "Choose the game folder containing game.exe.")
     require(not out.exists() and not out.is_relative_to(game), "Output must be a new folder outside the game.")
@@ -82,7 +82,11 @@ def assemble(game, clean, text_pack, donor, output, font_export=None):
             export(rdb, archive)
             font = from_export(archive)
     manifest = json.loads((HERE / "transport-map.json").read_text(encoding="utf-8"))
-    font = make_font(font, donor, manifest)
+    if portable_font:
+        from p5s_portable_font import build_portable
+        font = build_portable(font, manifest)
+    else:
+        font = make_font(font, donor, manifest)
     rdb_bytes, resource_dir, wrapper = rewrite(rdb.read_bytes(), len(font))
     require(resource_dir == Path("data") and len(wrapper) == 56 and
             struct.unpack_from("<I", wrapper, 36)[0] == KTID, "Unexpected font wrapper.")
@@ -112,12 +116,14 @@ def main():
     p.add_argument("game", type=Path)
     p.add_argument("--clean", required=True, type=Path)
     p.add_argument("--text", default=HERE / "p5s-text-changes.zip", type=Path)
-    p.add_argument("--donor", required=True, type=Path)
+    fonts = p.add_mutually_exclusive_group(required=True)
+    fonts.add_argument("--donor", type=Path)
+    fonts.add_argument("--portable-font", action="store_true", help="Compile Cyrillic using the included stdlib-only recipe.")
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--font-export", type=Path)
     a = p.parse_args()
     try:
-        result = assemble(a.game, a.clean, a.text, a.donor, a.out, a.font_export)
+        result = assemble(a.game, a.clean, a.text, a.donor, a.out, a.font_export, portable_font=a.portable_font)
     except (ValueError, KeyError, OSError, ModuleNotFoundError, struct.error, zipfile.BadZipFile) as e:
         p.exit(2, f"ERROR: {e}\n")
     print("OK: a separate overlay was built; game files were not edited.")

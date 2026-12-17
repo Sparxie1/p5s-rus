@@ -1,0 +1,51 @@
+name: Проверка мастера Windows
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Получить исходники
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Настроить Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Синтетические проверки, без Steam и файлов игры
+        run: python -m unittest discover -s tests -v
+      - name: Запустить безопасную проверку из того же файла, что и игрок
+        shell: cmd
+        run: call ".\INSTALL.cmd" --check-runtime
+      - name: Открыть справку самого мастера
+        run: python -I -B -X utf8 wizard.py --help
+      - name: Проверить переносной сценарий без установленного Python
+        shell: pwsh
+        run: |
+          # Искусственно выбираем тот же embedded-путь, что предложит мастер.
+          # Он сверит размер и SHA-256 перед первым запуском; PATH и профиль не меняет.
+          $zip = 'python-3.15.3-embed-amd64.zip'
+          $url = 'https://www.python.org/ftp/python/3.15.3/' + $zip
+          $path = Join-Path $PWD $zip
+          if (Test-Path -LiteralPath $path) { throw 'Unexpected pre-existing runtime archive' }
+          try {
+            & "$env:SystemRoot\System32\curl.exe" -q --proto '=https' --fail --silent --show-error --connect-timeout 15 --max-time 120 --max-filesize 16000000 -o $path $url
+            if ($LASTEXITCODE -ne 0) { throw 'Cannot fetch the pinned runtime from python.org' }
+            if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne '7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50') { throw 'Runtime digest mismatch' }
+            cmd.exe /d /c 'call ".\INSTALL.cmd" --check-embedded'
+            if ($LASTEXITCODE -ne 0) { throw 'Embedded runtime smoke test failed' }
+          } finally {
+            if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path }
+          }

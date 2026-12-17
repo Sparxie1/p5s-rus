@@ -1,0 +1,52 @@
+name: Ошибка при установке
+description: Мастер остановился, не нашёл игру или не смог откатить изменения
+title: "[Установка] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Эта заявка **публичная**. Не прикладывайте сохранения, игровые файлы, архивы, дампы, Steam ID и персональные данные. В тексте ошибки замените имя профиля в пути на `<пользователь>`. Пароли и ключи не нужны.
+  - type: input
+    id: release
+    attributes:
+      label: Версия русификатора
+      placeholder: Тег релиза или точное имя скачанного ZIP
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Версия Windows и игры
+      placeholder: Например, Windows 11 x64, Steam BuildID 20427252
+    validations:
+      required: false
+  - type: dropdown
+    id: stage
+    attributes:
+      label: На каком шаге?
+      options:
+        - Запуск мастера
+        - Поиск игры или проверка версии
+        - Получение необходимых файлов
+        - Сборка перевода
+        - Установка
+        - Проверка / удаление / восстановление
+        - В игре после установки
+        - Не знаю
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Что показал мастер?
+      description: Достаточно нескольких строк и кода ошибки (если есть). Не отправляйте полный лог без проверки.
+      placeholder: Точная надпись или обезличенный фрагмент сообщения…
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Что вы сделали перед ошибкой?
+      description: Укажите, была ли это первая установка, стояли ли другие моды и что уже попробовали.
+    validations:
+      required: false

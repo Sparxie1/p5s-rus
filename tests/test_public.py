@@ -47,3 +47,15 @@ class PublicSmoke(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TextDeltaSmoke(unittest.TestCase):
+    def test_patch_reuses_stock_text_and_metadata(self):
+        from text_delta import compose, split
+        data = bytearray(76)
+        struct.pack_into("<III", data, 0, 0x16121900, 1, 12)
+        struct.pack_into("<III", data, 64, 0, 5, 23)
+        data += b"Keep\0Old\0"
+        updated = compose(bytes(data), False, [(1, "Новый")])
+        self.assertEqual(split(updated, False)[:2], (["Keep", "Новый"], [struct.pack("<I", 23)]))
+        with self.assertRaises(ValueError):
+            compose(bytes(data), False, [(0, "Keep")])

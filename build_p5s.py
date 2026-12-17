@@ -10,13 +10,14 @@ import zipfile
 from build_p5s_font_overlay import rewrite
 from decode_p5s_font import decode
 from export_p5s_font import KTID, MAX_RECORD, export, locate
-from pack_all_aligned import load, pack, require
+from pack_all_aligned import pack, require
+from text_delta import from_delta, read_patch
 
 HERE = Path(__file__).resolve().parent
 DONOR_SHA = "eeaf97f8df9d5bb69c8db23f7d2ace61b6e4eeefd99c1a226f0577a0b3a23fe4"
 ART_SHA = "6528b47817d9f211346b4d48151f411347271ad646b00e3e6853be5ea772c674"
 FONT_SHA = "8895bf912031262664af533d134a51d3d54cdd7d1f4b6197cac0541204126ed5"
-BETA_TEXT_PACKAGE_SHA = "377c3a5d4b2c0e63db396f8c3cecd55c5731942afbe392c34f6148d58bcfbe02"
+TEXT_PATCH_SHA = "e8289e2844aa137655f0ecbdaad2758adeb9b90c6dcf9ca3c7a81b626b80c5ac"
 BETA_PAIR = (
     "8464a31a314c232f899ed0dc3e34942711df4d8f7aca1cc93eb20933eeb75605",
     "03c838c6822c6b5ba9ee80aed750ef9c005417608b7fe1b19c81c592c6a326b9",
@@ -69,8 +70,8 @@ def assemble(game, clean, text_pack, donor, output, font_export=None):
     game, out = game.resolve(), output.resolve()
     require((game / "game.exe").is_file(), "Choose the game folder containing game.exe.")
     require(not out.exists() and not out.is_relative_to(game), "Output must be a new folder outside the game.")
-    require(text_pack.stat().st_size <= 8 * 1024**2 and digest(text_pack.read_bytes()) == BETA_TEXT_PACKAGE_SHA,
-            "Expected the separately provided carrier-dat.zip for this beta.")
+    require(text_pack.stat().st_size <= 8 * 1024**2 and digest(text_pack.read_bytes()) == TEXT_PATCH_SHA,
+            "Expected p5s-text-changes.zip from this release.")
     rdb = locate(game)
     require(rdb.stat().st_size <= 32 * 1024**2, "Original RRPreview.rdb is too large.")
     if font_export:
@@ -80,13 +81,15 @@ def assemble(game, clean, text_pack, donor, output, font_export=None):
             archive = Path(tmp) / "font.zip"
             export(rdb, archive)
             font = from_export(archive)
-    font = make_font(font, donor, json.loads((HERE / "transport-map.json").read_text(encoding="utf-8")))
+    manifest = json.loads((HERE / "transport-map.json").read_text(encoding="utf-8"))
+    font = make_font(font, donor, manifest)
     rdb_bytes, resource_dir, wrapper = rewrite(rdb.read_bytes(), len(font))
     require(resource_dir == Path("data") and len(wrapper) == 56 and
             struct.unpack_from("<I", wrapper, 36)[0] == KTID, "Unexpected font wrapper.")
     files = {f.name.lower(): f for f in clean.iterdir() if f.is_file()}
-    parts, source = load(text_pack)
-    pair = pack(files["linkdata.bin"].read_bytes(), files["linkdata.idx"].read_bytes(), parts, source)
+    binary, index = (files[name].read_bytes() for name in ("linkdata.bin", "linkdata.idx"))
+    parts, source = from_delta(binary, index, read_patch(text_pack), str.maketrans(manifest["mapping"]))
+    pair = pack(binary, index, parts, source)
     require(tuple(map(digest, pair)) == BETA_PAIR, "Final text archive checksum mismatch.")
     stock_hash = digest(rdb.read_bytes())
     components = {
@@ -108,7 +111,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("game", type=Path)
     p.add_argument("--clean", required=True, type=Path)
-    p.add_argument("--text", required=True, type=Path)
+    p.add_argument("--text", default=HERE / "p5s-text-changes.zip", type=Path)
     p.add_argument("--donor", required=True, type=Path)
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--font-export", type=Path)

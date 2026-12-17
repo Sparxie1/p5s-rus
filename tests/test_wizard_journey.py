@@ -72,6 +72,17 @@ class WizardJourney(unittest.TestCase):
         for option in ('--game','--offline','--action','--check-package'):
             self.assertIn(option,out)
 
+    def test_partial_extraction_gives_an_actionable_message(self):
+        partial = self.root / 'Неполная распаковка'
+        partial.mkdir()
+        standalone = partial / 'wizard.py'
+        standalone.write_bytes(WIZARD.read_bytes())
+        p = subprocess.run([sys.executable,'-I','-S','-B','-X','utf8',str(standalone),'--help'],
+                           input='', capture_output=True, encoding='utf-8', timeout=10)
+        self.assertNotEqual(p.returncode,0)
+        self.assertNotIn('Traceback',p.stdout + p.stderr)
+        self.assertRegex((p.stdout + p.stderr).lower(),'распак|извлек')
+
     def test_interactive_menu_corrects_typo_and_quits_without_changes(self):
         before = tree(self.game)
         code, out = self.invoke(reply='ошибка\nq\n')

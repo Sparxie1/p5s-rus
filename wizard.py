@@ -14,7 +14,11 @@ import subprocess
 import tempfile
 import zipfile
 
-from p5s_steam import BUILD, discover, confirm_build
+try:
+    from p5s_steam import BUILD, discover, confirm_build
+except ImportError:
+    print('[ФАЙЛ] Не хватает файлов мастера. Нажми правой кнопкой на ZIP установщика → Извлечь всё, затем открой INSTALL.cmd в распакованной папке. Не используй Source code.', file=sys.stderr)
+    raise SystemExit(2)
 
 VERSION = '0.1.1-beta'
 PATCH = 'p5s-text-changes.zip'
